@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>地基处理与基坑支护期末复习</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="course-name">地基处理与基坑支护</p>
+        <h1>期末复习集成网页</h1>
+      </div>
+      <nav class="top-actions" aria-label="主要操作">
+        <button id="printBtn" type="button" title="打印或另存为 PDF">打印</button>
+        <button id="mockBtn" type="button" title="生成期末模拟套卷">生成套卷</button>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <label class="search">
+          <span>检索知识点</span>
+          <input id="searchInput" type="search" placeholder="如：真空预压、抗隆起、土钉" />
+        </label>
+        <div class="module-filter" role="group" aria-label="章节筛选">
+          <button class="filter-btn active" type="button" data-module="all">全部</button>
+          <button class="filter-btn" type="button" data-module="foundation">地基处理</button>
+          <button class="filter-btn" type="button" data-module="pit">基坑支护</button>
+        </div>
+        <div id="chapterNav" class="chapter-nav"></div>
+      </aside>
+
+      <section class="content">
+        <section class="hero">
+          <div>
+            <h2>按课件整合的闭卷复习地图</h2>
+            <p>
+              内容覆盖 Courseware integration 文件夹中的 6 章地基处理课件与 4 章基坑支护课件。网页只整理课件中出现的概念、方法、公式和验算点；工程背景、历史和案例图片已压缩处理。
+            </p>
+          </div>
+          <div class="hero-stats">
+            <div><strong id="chapterCount">10</strong><span>章节</span></div>
+            <div><strong id="questionCount">0</strong><span>章节习题</span></div>
+            <div><strong id="formulaCount">0</strong><span>公式/参数</span></div>
+          </div>
+        </section>
+
+        <section id="mockPaper" class="mock-paper hidden" aria-live="polite"></section>
+        <section id="chapters" class="chapters"></section>
+      </section>
+    </main>
+
+    <template id="chapterTemplate">
+      <article class="chapter-card">
+        <header class="chapter-head">
+          <div>
+            <p class="chapter-kicker"></p>
+            <h2></h2>
+          </div>
+          <span class="source"></span>
+        </header>
+        <div class="tabs" role="tablist">
+          <button class="tab active" type="button" data-tab="points">重点</button>
+          <button class="tab" type="button" data-tab="formulas">公式</button>
+          <button class="tab" type="button" data-tab="mindmap">思维导图</button>
+          <button class="tab" type="button" data-tab="practice">习题</button>
+        </div>
+        <div class="tab-panels">
+          <section class="panel active" data-panel="points"></section>
+          <section class="panel" data-panel="formulas"></section>
+          <section class="panel" data-panel="mindmap"></section>
+          <section class="panel" data-panel="practice"></section>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
